@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f6f0">
+  <meta name="description" content="TIFLIQO Digital Studio - تصميم، خدمات مكتبية، وحلول رقمية من تيفلت إلى جميع أنحاء المغرب">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/static/css/style.css">
+
+  <title>TIFLIQO | Digital Studio — تيفلت، المغرب</title>
+
+  <script>
+    window.TIFLIQO_CONFIG = {
+      whatsapp: "__WHATSAPP__"
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    section[id] {
+      scroll-margin-top: 90px;
+    }
+
+    .service-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    /* BRAND */
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      filter: drop-shadow(0 4px 10px rgba(198,164,93,.45));
+      transition: transform .35s ease, filter .35s ease;
+    }
+
+    .brand:hover .brand-logo {
+      transform: rotate(-8deg) scale(1.08);
+      filter: drop-shadow(0 6px 16px rgba(198,164,93,.65));
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .brand-text strong {
+      font-weight: 800;
+      letter-spacing: 2px;
+      font-size: 1.25rem;
+      background: linear-gradient(120deg,#c6a45d,#e6c981 55%,#c6a45d);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* HERO IMAGE */
+    .hero-image {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      border: 2px solid rgba(198,164,93,.5);
+      box-shadow:
+        0 0 0 6px rgba(248,246,240,.95),
+        0 0 0 7px rgba(198,164,93,.35),
+        0 22px 55px rgba(0,0,0,.28);
+    }
+
+    .hero-image img {
+      display: block;
+      width: 100%;
+      height: 430px;
+      object-fit: cover;
+      transition: transform .6s ease;
+    }
+
+    .hero-image:hover img {
+      transform: scale(1.04);
+    }
+
+    .hero-image .snow-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-repeat: repeat;
+      opacity: 0;
+      animation: snow-fade 6s ease forwards, snow-fall 10s linear infinite;
+      background-image:
+        radial-gradient(4px 4px at 25px 35px,rgba(255,255,255,.95) 40%,transparent 60%),
+        radial-gradient(2px 2px at 80px 90px,rgba(255,255,255,.85) 40%,transparent 60%),
+        radial-gradient(3px 3px at 45px 15px,rgba(255,255,255,.8) 40%,transparent 60%),
+        radial-gradient(2px 2px at 15px 70px,rgba(255,255,255,.75) 40%,transparent 60%);
+      background-size: 120px 120px;
+    }
+
+    @keyframes snow-fall {
+      0% {
+        background-position-y: -240px;
+        transform: translateX(0);
+      }
+      20% { transform: translateX(14px); }
+      40% { transform: translateX(-10px); }
+      60% { transform: translateX(12px); }
+      80% { transform: translateX(-8px); }
+      100% {
+        background-position-y: 240px;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes snow-fade {
+      to { opacity: 1; }
+    }
+
+    .hero-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        160deg,
+        rgba(230,201,129,.14),
+        transparent 40%,
+        rgba(198,164,93,.10)
+      );
+    }
+
+    /* LANGUAGE MENU */
+    .language-menu {
+      position: relative;
+      display: inline-block;
+      z-index: 9999;
+      font-family: inherit;
+    }
+
+    .language-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-width: 145px;
+      padding: 11px 16px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      background: #fff;
+      color: #172554;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .25s ease;
+    }
+
+    .language-toggle:hover {
+      border-color: #2563eb;
+      background: #f8fafc;
+      transform: translateY(-1px);
+    }
+
+    .language-icon {
+      font-size: 17px;
+    }
+
+    .language-arrow {
+      font-size: 12px;
+      transition: transform .25s ease;
+    }
+
+    .language-toggle[aria-expanded="true"] .language-arrow {
+      transform: rotate(180deg);
+    }
+
+    .language-options {
+      position: absolute;
+      top: calc(100% + 9px);
+      inset-inline-end: 0;
+      min-width: 180px;
+      padding: 7px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      box-shadow: 0 12px 35px rgba(15,23,42,.15);
+      animation: languageOpen .2s ease;
+    }
+
+    .language-options[hidden] {
+      display: none;
+    }
+
+    .language-options button {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: #1e293b;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: start;
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+
+    .language-options button:hover,
+    .language-options button.active {
+      background: #eff6ff;
+      color: #2563eb;
+    }
+
+    @keyframes languageOpen {
+      from {
+        opacity: 0;
+        transform: translateY(-7px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* PROCESS */
+    .process-grid {
+      margin-top: 25px;
+    }
+
+    .process-card {
+      min-height: 190px;
+    }
+
+    /* ABOUT */
+    .about-content {
+      max-width: 900px;
+      margin: 25px auto 0;
+      padding: 30px;
+      border: 1px solid rgba(198,164,93,.35);
+      border-radius: 20px;
+      background: rgba(255,255,255,.72);
+      box-shadow: 0 15px 40px rgba(0,0,0,.06);
+    }
+
+    .about-text {
+      text-align: center;
+    }
+
+    .about-text h3 {
+      margin-top: 0;
+    }
+
+    .about-text p {
+      line-height: 2;
+    }
+
+    .about-text .btn {
+      display: inline-flex;
+      margin-top: 12px;
+    }
+
+    /* FOOTER */
+    .footer {
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    .footer-content p {
+      margin: 8px 0;
+    }
+
+    .footer-content strong {
+      color: #c6a45d;
+    }
+
+    /* MOBILE */
+    @media (max-width: 600px) {
+      .about-content {
+        padding: 22px 16px;
+      }
+
+      .hero-image img {
+        height: 280px;
+      }
+
+      .language-toggle {
+        min-width: 125px;
+        padding: 9px 12px;
+        font-size: 13px;
+      }
+
+      .language-options {
+        min-width: 155px;
+      }
+    }
+
+    /* FILTER HIDDEN */
+    .service-card[hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body>
+
+<div id="blueCursor"></div>
+<canvas id="snowCanvas"></canvas>
+
+<!-- HEADER -->
+<header class="header">
+
+  <a href="/" class="brand">
+
+    <span class="brand-logo" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="42" height="42" role="img" aria-label="T">
+        <defs>
+          <linearGradient id="tLogoGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#e6c981"/>
+            <stop offset="100%" stop-color="#c6a45d"/>
+          </linearGradient>
+        </defs>
+
+        <rect x="2" y="2" width="44" height="44" rx="13" fill="url(#tLogoGrad)"/>
+        <rect x="4.5" y="4.5" width="39" height="39" rx="11" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
+        <path d="M13 16h22v6h-8v15h-6V22h-8z" fill="#1a1a1a"/>
+        <circle cx="36.5" cy="12.5" r="2.2" fill="#1a1a1a"/>
+      </svg>
+    </span>
+
+    <span class="brand-text">
+      <strong>TIFLIQO</strong>
+    </span>
+
+  </a>
+
+  <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false">
+    ☰
+  </button>
+
+  <!-- NAVIGATION -->
+  <nav id="navigation">
+    <a href="/#home" data-i18n="home">الرئيسية</a>
+    <a href="/#services" data-i18n="services">خدماتنا</a>
+    <a href="/#process" data-i18n="process">طريقة العمل</a>
+    <a href="/#about" data-i18n="about">من نحن</a>
+    <a href="/admin.html">Admin</a>
+  </nav>
+
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+
+    <div class="hero-content">
+
+      <h1>
+        نحوّل أفكارك إلى
+        <br>
+        <span>تصاميم وحلول احترافية</span>
+      </h1>
+
+      <div class="hero-buttons">
+        <a href="/contact.html" class="btn primary">اطلب خدمتك الآن ←</a>
+        <a href="#services" class="btn primary" style="background:var(--text);">
+          اكتشف خدماتنا
+        </a>
+      </div>
+
+      <div class="hero-features">
+        <span>✓ جودة في العمل</span>
+        <span>✓ أثمنة واضحة</span>
+        <span>✓ تواصل مباشر</span>
+      </div>
+
+    </div>
+
+    <div class="hero-image">
+      <img
+        src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80"
+        alt="TIFLIQO Digital Studio">
+      <div class="snow-layer" aria-hidden="true"></div>
+    </div>
+
+  </section>
+
+  <!-- QUICK STATS -->
+  <section class="quick-stats">
+    <div><strong>04</strong><span>مجالات رئيسية</span></div>
+    <div><strong>13</strong><span>خدمة متكاملة</span></div>
+    <div><strong>100%</strong><span>اهتمام بالتفاصيل</span></div>
+    <div><strong>MA</strong><span>المغرب</span></div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+
+    <div class="section-title">
+      <span class="eyebrow">OUR SERVICES</span>
+      <h2>اكتشف جميع خدماتنا</h2>
+      <p>اختار الخدمة المناسبة ليك وشوف التفاصيل ديالها.</p>
+    </div>
+
+    <div class="filter-buttons">
+      <button class="filter active" data-filter="all">جميع الخدمات (13)</button>
+      <button class="filter" data-filter="digital">المواقع والمتاجر</button>
+      <button class="filter" data-filter="design">التصميم الجرافيكي</button>
+      <button class="filter" data-filter="office">الخدمات المكتبية</button>
+      <button class="filter" data-filter="academic">الخدمات الأكاديمية</button>
+    </div>
+
+    <div class="services-grid">
+
+      <!-- 1 -->
+      <article class="service-card" data-category="digital">
+        <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=700&q=80" alt="Création de site web" loading="lazy">
+        <div class="service-content">
+          <span class="service-tag">WEB</span>
+          <h3>Création de site web</h3>
+          <p>إنشاء مواقع إلكترونية احترافية وسريعة متجاوبة مع جميع الشاشات.</p>
+          <a class="service-order" href="images\Screenshot 2026-11-23 154018.jpg">اطلب الخدمة ←</a>
+        </div>
+      </article>
+
+      <!-- 2 -->
+      <article class="service-card" data-category="design">
+        <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=700&q=80" alt="Cartes de visite" loading="lazy">
+        <div class="service-content">
+          <span class="service-tag">PRINT</span>
+          <h3>Cartes de visite</h3>
+          <p>تصميم بطاقات العمل والمعلومات المهنية بجودة جاهزة للطباعة.</p>
+          <a class="service-order" href="images\Screenshot 2026-11-23 154137.jpg">اطلب الخدمة ←</a>
+        </div>
+      </article>
+
+      <!-- 3 -->
+      <article class="service-card" data-category="design">
+        <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=700&q=80" alt="CV professionnels" loading="lazy">
+        <div class="service-content">
+          <span class="service-tag">CV</span>
+          <h3>CV professionnels</h3>
+          <p>إعداد وتصميم سيرة ذاتية احترافية (عربية، فرنسية، إنجليزية، ألمانية).</p>
+          <a class="service-order" href="images\Screenshot 2026-11-23 154242.jpg">اطلب الخدمة ←</a>
+        </div>
+      </article>
+
+      <!-- 4 -->
+      <article class="service-card" data-category="design">
+        <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=700&q=80" alt="Catalogues et brochures" loading="lazy">
+        <div class="service-content">
+          <span class="service-tag">CATALOG</span>
+          <h3>Catalogues et brochures</h3>
+          <p>تصميم كتالوجات المنتجات والبروشورات الإعلانية للشركات والمحلات.</p>
+          <a class="service-order" href="images\Screenshot 2026-11-23 154423.jpg">اطلب الخدمة ←</a>
+        </div>
+      </article>
+
+      <!-- 5 -->
+      <article class="service-card" data-category="office">
+        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=700&q=80" alt="Saisie de documents" loading="lazy">
+        <div class="service-content">
+          <span class="service-tag">OFFICE</span>
+          <h3>Saisie de documents</h3>
+          <p>رقمنة وكتابة النصوص والوثائق الإدارية بدقة وسرعة عالية.</p>
+          <a class="service-order" href="images\Screenshot 2026-11-23 154708.jpg">اطلب الخدمة ←</a>
+        </div>
+      </article>
+
+      <!-- 6 -->
+      <article class="service-card" data-category="office">
+        <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=700&q=80" alt="Remplissage de formulaires" loading="lazy">
+        <div class="service-content">
+          <span class="service-tag">FORMS</span>
+          <h3>Remplissage de formulaires</h3>
+          <p>ملء استمارات التسجيل في المباريات، المنح، والملفات الإدارية.</p>
+          <a class="service-order" href="images\Screenshot 2026-11-23 204758.jpg">اطلب الخدمة ←</a>
+        </div>
+      </article>
+
+      <!-- 7 -->
+      <article class="service-card" data-category="office">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80" alt="Documents Word et Excel" loading="lazy">
+        <div class="service-content">
+          <span class="service-tag">WORD & EXCEL</span>
+          <h3>Documents Word et Excel</h3>
+          <p>إنشاء وتنسيق الجداول الحسابية في Excel والتقارير في Word.</p>
+          <a class="service-order" href="images\Screenshot 2026-11-23 205530.jpg">اطلب الخدمة ←</a>
+        </div>
+      </article>
+
+      <!-- 8 -->
+      <article class="service-card" data-category="academic">
+        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=700&q=80" alt="Rapports de stage" loading="lazy">
+        <div class="service-content">
+          <span class="service-tag">ACADEMIC</span>
+          <h3>Rapports de stage</h3>
+          <p>كتابة وتنسيق تقارير التدريب (PFE / Rapport de stage) بشكل أكاديمي.</p>
+          <a class="service-order" href="images\Screenshot 2026-11-23 154526.jpg">اطلب الخدمة ←</a>
+        </div>
+      </article>
+
+      <!-- 9 -->
+      <article class="service-card" data-category="academic">
+        <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=700&q=80" alt="Présentations PowerPoint" loading="lazy">
+        <div class="service-content">
+          <span class="service-tag">POWERPOINT</span>
+          <h3>Présentations PowerPoint</h3>
+          <p>تصميم عروض تقديمية احترافية لمناقشة المشاريع والاجتماعات.</p>
+          <a class="service-order" href="images\Screenshot 2026-11-23 210715.jpg">اطلب الخدمة ←</a>
+        </div>
+      </article>
+
+     
+
+      <!-- 11 -->
+      <article class="service-card" data-category="digital">
+        <img src="https://images.unsplash.com/photo-1522542550221-31fd19575d2d?auto=format&fit=crop&w=700&q=80" alt="Sites vitrines" loading="lazy">
+        <div class="service-content">
+          <span class="service-tag">VITRINE</span>
+          <h3>Sites vitrines</h3>
+          <p>مواقع تعريفية لعرض خدمات شركتك أو مشروعك بطريقة عصرية.</p>
+          <a class="service-order" href="/contact.html?service=Sites%20vitrines">اطلب الخدمة ←</a>
+        </div>
+      </article>
+
+      <!-- 12 -->
+      <article class="service-card" data-category="digital">
+        <img src="https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&fit=crop&w=700&q=80" alt="Boutique en ligne" loading="lazy">
+        <div class="service-content">
+          <span class="service-tag">E-COMMERCE</span>
+          <h3>Boutique en ligne</h3>
+          <p>إنشاء متاجر إلكترونية متكاملة لعرض وبيع منتجاتك أونلاين.</p>
+          <a class="service-order" href="/contact.html?service=Boutique%20en%20ligne">اطلب الخدمة ←</a>
+        </div>
+      </article>
+
+      <!-- 13 -->
+      <article class="service-card" data-category="digital">
+        <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=700&q=80" alt="Portfolios professionnels" loading="lazy">
+        <div class="service-content">
+          <span class="service-tag">PORTFOLIO</span>
+          <h3>Portfolios professionnels</h3>
+          <p>تصميم مواقع شخصية لعرض أعمالك ومهاراتك للمشغلين والعملاء.</p>
+          <a class="service-order" href="/contact.html?service=Portfolios%20professionnels">اطلب الخدمة ←</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- طريقة العمل -->
+  <section class="section process-section" id="process">
+
+    <div class="section-title">
+      <span class="eyebrow">HOW WE WORK</span>
+      <h2>طريقة العمل</h2>
+      <p>خطوات بسيطة وواضحة من أول تواصل حتى تسليم الخدمة.</p>
+    </div>
+
+    <div class="services-grid process-grid">
+
+      <article class="service-card process-card">
+        <div class="service-content">
+          <span class="service-tag">01 · التواصل</span>
+          <h3>تواصل معنا</h3>
+          <p>شرح لينا شنو محتاج، وشنو الهدف ديالك، وشارك معنا التفاصيل الضرورية.</p>
+        </div>
+      </article>
+
+      <article class="service-card process-card">
+        <div class="service-content">
+          <span class="service-tag">02 · الاتفاق</span>
+          <h3>نحددو التفاصيل والثمن</h3>
+          <p>كنراجعو الطلب ديالك ونتافقو على الخدمة، الثمن، والمدة قبل ما نبداو.</p>
+        </div>
+      </article>
+
+      <article class="service-card process-card">
+        <div class="service-content">
+          <span class="service-tag">03 · الإنجاز</span>
+          <h3>نخدمو على المشروع</h3>
+          <p>كنحضرو الخدمة باهتمام بالتفاصيل، وكنبقيو على تواصل معاك خلال الإنجاز.</p>
+        </div>
+      </article>
+
+      <article class="service-card process-card">
+        <div class="service-content">
+          <span class="service-tag">04 · التسليم</span>
+          <h3>تستلم الخدمة ديالك</h3>
+          <p>كنسلموك العمل النهائي، وكنراجعو معاك الملاحظات المتفق عليها.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- من نحن -->
+  <section class="section about-section" id="about">
+
+    <div class="section-title">
+      <span class="eyebrow">ABOUT TIFLIQO</span>
+      <h2>من نحن</h2>
+      <p>
+        TIFLIQO Digital Studio مساحة رقمية كتقدم خدمات التصميم والحلول الرقمية
+        والخدمات المكتبية والأكاديمية، انطلاقاً من تيفلت إلى جميع أنحاء المغرب.
+      </p>
+    </div>
+
+    <div class="about-content">
+
+      <div class="about-text">
+        <h3>أفكارك تستاهل خدمة احترافية</h3>
+
+        <p>
+          كنعاونو الأفراد، الطلبة، وأصحاب المشاريع باش يقدمو أفكارهم وخدماتهم
+          بصورة منظمة وعصرية، من خلال حلول مناسبة للاحتياجات والميزانية.
+        </p>
+
+        <p>
+          كنركزو على الوضوح في التواصل، احترام التفاصيل، وتقديم خدمة مفهومة
+          من البداية حتى التسليم.
+        </p>
+
+        <a class="btn primary" href="/contact.html">تواصل معنا ←</a>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-content">
+    <strong>TIFLIQO DIGITAL STUDIO</strong>
+    <p>من تيفلت إلى جميع أنحاء المغرب</p>
+    <p>© <span id="currentYear"></span> TIFLIQO. جميع الحقوق محفوظة.</p>
+  </div>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+(function () {
+
+  // القائمة في الهاتف
+  const menuToggle = document.getElementById('menuToggle');
+  const navigation = document.getElementById('navigation');
+
+  if (menuToggle && navigation) {
+
+    menuToggle.addEventListener('click', function () {
+
+      const isOpen = navigation.classList.toggle('active');
+
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+
+    });
+
+    navigation.querySelectorAll('a').forEach(function (link) {
+
+      link.addEventListener('click', function () {
+
+        navigation.classList.remove('active');
+
+        menuToggle.setAttribute('aria-expanded', 'false');
+
+      });
+
+    });
+
+  }
+
+  // فلترة الخدمات
+  const filterButtons = document.querySelectorAll('.filter-buttons .filter');
+
+  const serviceCards = document.querySelectorAll(
+    '.services-grid .service-card[data-category]'
+  );
+
+  filterButtons.forEach(function (button) {
+
+    button.addEventListener('click', function () {
+
+      const filter = button.getAttribute('data-filter');
+
+      filterButtons.forEach(function (item) {
+        item.classList.remove('active');
+      });
+
+      button.classList.add('active');
+
+      serviceCards.forEach(function (card) {
+
+        const matches =
+          filter === 'all' ||
+          card.getAttribute('data-category') === filter;
+
+        card.hidden = !matches;
+
+      });
+
+    });
+
+  });
+
+  // السنة الحالية
+  const year = document.getElementById('currentYear');
+
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
+
+})();
+</script>
+
+</body>
+</html>

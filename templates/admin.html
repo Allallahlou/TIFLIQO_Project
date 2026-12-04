@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f6f0">
+  <meta name="description" content="TIFLIQO Digital Studio - تصميم، خدمات مكتبية، وحلول رقمية من تيفلت إلى جميع أنحاء المغرب">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <meta name="robots" content="noindex, nofollow">
+  <title>لوحة الإدارة | TIFLIQO</title>
+  <script>window.TIFLIQO_CONFIG = {"whatsapp": "__WHATSAPP__"};</script>
+</head>
+<body class="admin-body">
+
+  <main class="admin-container">
+
+    <!-- HEADER -->
+    <header class="admin-card">
+      <a href="/" class="brand" style="text-decoration:none;">
+        <span class="brand-logo" aria-hidden="true">
+    <svg viewBox="0 0 48 48" width="42" height="42" role="img" aria-label="T">
+      <defs>
+        <linearGradient id="tLogoGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#e6c981"/>
+          <stop offset="100%" stop-color="#c6a45d"/>
+        </linearGradient>
+      </defs>
+      <rect x="2" y="2" width="44" height="44" rx="13" fill="url(#tLogoGrad)"/>
+      <rect x="4.5" y="4.5" width="39" height="39" rx="11" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
+      <path d="M13 16h22v6h-8v15h-6V22h-8z" fill="#1a1a1a"/>
+      <circle cx="36.5" cy="12.5" r="2.2" fill="#1a1a1a"/>
+    </svg>
+  </span>
+  <span class="brand-text">
+    <strong>TIFLIQO</strong>
+    <small>Digital Studio</small>
+  </span>
+      </a>
+      <h1 style="margin-top:10px;">TIFLIQO Dashboard</h1>
+      <p>لوحة إدارة الطلبات والخدمات</p>
+      <a href="/">← العودة للموقع الرئيسي</a>
+    </header>
+
+    <!-- LOGIN -->
+    <section id="loginBox" class="admin-card">
+
+      <h2>تسجيل الدخول</h2>
+      <p>أدخل رمز الإدارة للدخول إلى لوحة التحكم.</p>
+
+      <form id="loginForm">
+
+        <div class="form-group">
+          <label for="adminPin">رمز الدخول</label>
+
+          <input
+            class="admin-input"
+            type="password"
+            id="adminPin"
+            name="adminPin"
+            required
+            autocomplete="current-password"
+            placeholder="أدخل رمز الإدارة"
+          >
+        </div>
+
+        <button class="admin-button" type="submit">
+          دخول إلى لوحة الإدارة
+        </button>
+
+        <p id="loginError" class="form-message" role="alert"></p>
+
+      </form>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="hidden">
+
+      <!-- DASHBOARD HEADER -->
+      <div class="admin-card">
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;">
+
+          <div>
+            <h2>نظرة عامة</h2>
+            <p>مرحبا بك في لوحة إدارة TIFLIQO</p>
+          </div>
+
+          <button
+            id="logoutBtn"
+            class="admin-button"
+            type="button"
+          >
+            تسجيل الخروج
+          </button>
+
+        </div>
+      </div>
+
+      <!-- STATISTICS -->
+      <div class="admin-stats">
+
+        <div class="admin-stat">
+          <span>كل الطلبات</span>
+          <strong id="totalRequests">0</strong>
+        </div>
+
+        <div class="admin-stat">
+          <span>الطلبات الجديدة</span>
+          <strong id="newRequests">0</strong>
+        </div>
+
+        <div class="admin-stat">
+          <span>الطلبات المكتملة</span>
+          <strong id="completedRequests">0</strong>
+        </div>
+
+        <div class="admin-stat">
+          <span>المداخيل</span>
+          <strong id="totalIncome">0 DH</strong>
+        </div>
+
+      </div>
+
+      <!-- REQUESTS -->
+      <section class="admin-card">
+
+        <h2>قائمة الطلبات</h2>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin:15px 0;">
+
+          <button
+            id="refreshBtn"
+            class="admin-button"
+            type="button"
+          >
+            ↻ تحديث الطلبات
+          </button>
+
+          <button
+            id="exportBtn"
+            class="admin-button"
+            type="button"
+          >
+            ↓ تصدير CSV
+          </button>
+
+        </div>
+
+        <div class="admin-table-wrap">
+
+          <table class="admin-table">
+
+            <thead>
+              <tr>
+                <th>الاسم</th>
+                <th>الهاتف</th>
+                <th>الخدمة</th>
+                <th>الحالة</th>
+                <th>المبلغ</th>
+                <th>التفاصيل</th>
+                <th>حذف</th>
+              </tr>
+            </thead>
+
+            <tbody id="requestsTableBody">
+              <!-- الطلبات تظهر هنا بواسطة admin.js -->
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </section>
+
+      <!-- REQUEST DETAILS -->
+      <section class="admin-card">
+
+        <h2>تفاصيل الطلب</h2>
+
+        <div id="requestDetails">
+          اختار طلباً من الجدول لعرض التفاصيل.
+        </div>
+
+      </section>
+
+    </section>
+
+  </main>
+
+  <script src="/static/js/admin.js"></script>
+
+</body>
+</html>
